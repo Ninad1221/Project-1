@@ -5,7 +5,7 @@
     <body>
         <h3>YouTube Subscribe Button</h3>
         <button onclick="
-        subscribe();
+        Subscribe();
         "class = "js-Subscribe-Button">Subscribe</button>
         
 
@@ -36,7 +36,7 @@
                 cost = cost + 10;
             }
             document.querySelector('.js-total-cost')
-            .innerHTML = '$${cost}';
+            .innerHTML = `$${cost}`;
 
             }
 
@@ -44,7 +44,7 @@
                 const buttonElement = document.querySelector('.js-Subscribe-Button');
 
         if(buttonElement.innerHTML === 'Subscribe')
-    {
+        {
         buttonElement.innerHTML = 'Subscribed';
         }
         else{
