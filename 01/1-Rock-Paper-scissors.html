@@ -17,25 +17,34 @@
       playMove('Scissor');
        ">Scissor</button>
 
+       <p class="js-Result"></p>
+       <p class="js-moves"></p>
+       <p class="js-score"></p>
+
        <button onclick="
        score.wins = 0;
        score.losses = 0;
        score.draws = 0;
+       localStorage.removeItem('score');
+       updateScoreElement();
        ">Reset Score</button>
 
 
     <script>
 
-        const score = {
+        let score = JSON.parse(localStorage.getItem('score')) || {
             wins: 0,
             losses: 0,
             draws: 0
         };
 
+        updateScoreElement();
+
         function playMove(myMove){
             const computerMove = pickComputerMove();
+            let Result;
             if (myMove === computerMove){
-                Result = 'tie'
+                Result = 'tie';
             }
             else if((myMove === 'Rock' && computerMove === 'Scissor')||
             (myMove === 'Scissor' && computerMove === 'Paper')||
@@ -55,10 +64,18 @@
                 score.draws += 1;
             }
 
+            localStorage.setItem('score', JSON.stringify(score));
 
-    alert(`you picked ${myMove}. computer picked ${computerMove}. ${Result}
-    Wins: ${score.wins}, Losses: ${score.losses}, Draws: ${score.draws}`);
+            updateScoreElement();
+            document.querySelector('.js-Result').innerHTML = Result;
+            document.querySelector('.js-moves').innerHTML
+             = `Your is ${myMove} - Computer is ${computerMove}`;
        
+            }
+
+            function updateScoreElement(){
+                 document.querySelector('.js-score')
+        .innerHTML = `Wins: ${score.wins}, Losses: ${score.losses}, Draws: ${score.draws}`;
             }
             
         function pickComputerMove() { 
