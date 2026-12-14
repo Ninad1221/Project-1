@@ -1,22 +1,56 @@
 <html>
     <head>
         <title>DOM Projects</title>
+        <style>
+            .subscribe-Button{
+                border: none;
+                background-color: black;
+                color: white;
+                padding-top: 10px;
+                padding-bottom: 10px;
+                padding-left: 15px;
+                padding-right: 15px;
+                font-weight: bold;
+                border-radius: 50px;
+                cursor: pointer;
+                margin-bottom: 30px;
+            }
+
+            .is-subscribed{
+                color: black;
+                background-color: rgb(240, 240, 240)
+            }
+
+            .cost-input{
+                font-size: 15px;
+                padding: 10px;
+            }
+
+            .calculate-Button{
+                font-size: 15px;
+                padding: 12px;
+                color: white;
+                background-color: green;
+                border: none;
+                cursor: pointer;
+            }
+        </style>
     </head>
     <body>
         <h3>YouTube Subscribe Button</h3>
         <button onclick="
         Subscribe();
-        "class = "js-Subscribe-Button">Subscribe</button>
+        "class = "js-Subscribe-Button subscribe-Button">Subscribe</button>
         
         <p>Amazon shipping calculator</p>
         <input placeholder="Cost of order"
-        class="js-cost-input" onkeydown="
+        class="js-cost-input cost-input" onkeydown="
         handlecostkeydown(event);
         ">
         <button onclick="
         calculateTotal();
-        ">Calculate</button>
-        <p class="js-total-cost"></p>
+        " class="calculate-Button">Calculate</button>
+        <p class="js-total-cost"></p>   
 
         <script>
 
@@ -31,7 +65,7 @@
                 let cost = Number(inputElement.value);
   
 
-            if(cost < 40){
+            if(cost < 40 && cost > 0){
                 cost = cost + 10;
             }
             document.querySelector('.js-total-cost')
@@ -45,9 +79,11 @@
         if(buttonElement.innerHTML === 'Subscribe')
         {
         buttonElement.innerHTML = 'Subscribed';
+        buttonElement.classList.add('is-subscribed');
         }
         else{
             buttonElement.innerHTML = 'Subscribe';
+            buttonElement.classList.remove('is-subscribed');
         }
 
             }
