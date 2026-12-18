@@ -1,21 +1,52 @@
 <html>
     <head>
         <title>Rock-Paper-Scissor</title>
+        <style>
+            body{
+               background-color: black;
+               color: white;
+            }
+
+            .title{
+                font-size: 30px;
+                font-weight: bold;
+            }
+            .rock-Move img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            cursor: pointer;
+            }
+            .paper-Move img{
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            cursor: pointer;
+            }
+            .scissor-Move img{
+             width: 80px;
+             height: 80px;
+             object-fit: contain;
+             cursor: pointer;
+             border: none;
+        }
+            
+        </style>
     </head>
     <body>
-        <p>Rock Paper Scissor</p>
+        <p class="title">Rock Paper Scissor</p>
 
     <button onclick=" 
       playMove('Rock');
-    ">Rock</button>
+    "class="rock-Move"><img src="Rock-img.png"></button>
 
      <button onclick=" 
       playMove('Paper');
-    ">Paper</button>
+    "class="paper-Move"><img src="paper-img.png"></button>
     
       <button onclick="
       playMove('Scissor');
-       ">Scissor</button>
+       "class="scissor-Move"><img src="scissor-image.png"></button>
 
        <p class="js-Result"></p>
        <p class="js-moves"></p>

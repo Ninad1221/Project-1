@@ -1,7 +1,7 @@
 <html>
     <head>
         <title>DOM Projects</title>
-        <style>
+        <style> 
             .subscribe-Button{
                 border: none;
                 background-color: black;
@@ -63,7 +63,11 @@
            function calculateTotal() {
                 const inputElement = document.querySelector('.js-cost-input');
                 let cost = Number(inputElement.value);
-  
+
+                if(cost < 0){
+                    alert("Invalid Input");
+                    return;
+                }
 
             if(cost < 40 && cost > 0){
                 cost = cost + 10;
