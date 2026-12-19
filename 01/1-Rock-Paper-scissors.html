@@ -11,24 +11,27 @@
                 font-size: 30px;
                 font-weight: bold;
             }
-            .rock-Move img {
-            width: 80px;
-            height: 80px;
-            object-fit: contain;
-            cursor: pointer;
-            }
-            .paper-Move img{
-            width: 80px;
-            height: 80px;
-            object-fit: contain;
-            cursor: pointer;
-            }
-            .scissor-Move img{
-             width: 80px;
-             height: 80px;
-             object-fit: contain;
-             cursor: pointer;
-        }
+                .rock-Move,
+                .paper-Move,
+                .scissor-Move {
+                    background-color: transparent;
+                    border: none;
+                    padding: 10px;
+                    cursor: pointer;
+                }
+
+                .rock-Move img,
+                .paper-Move img,
+                .scissor-Move img {
+                    width: 80px;
+                    height: 80px;
+                    object-fit: contain;
+                }
+                .reset-Move{
+                    padding: 10px;
+                    background-color: green;
+                    color: white;
+                }
             
         </style>
     </head>
@@ -57,8 +60,7 @@
        score.draws = 0;
        localStorage.removeItem('score');
        updateScoreElement();
-       ">Reset Score</button>
-
+       " class="reset-Move">Reset Score</button>
 
     <script>
 
